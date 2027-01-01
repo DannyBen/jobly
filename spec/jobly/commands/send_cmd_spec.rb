@@ -1,6 +1,8 @@
 require 'spec_helper'
 
 describe Commands::SendCmd, :mockserver do
+  before { allow(Jobly).to receive(:api_url).and_return("#{mock_server_url}/do") }
+
   context 'without arguments' do
     it 'shows usage' do
       expect { subject.execute %w[send] }.to output_approval('cli/send/no-args')
@@ -33,13 +35,10 @@ describe Commands::SendCmd, :mockserver do
 
   context 'when the server requires basic auth' do
     before do
-      Jobly.api_url = 'http://localhost:3000/secure'
+      allow(Jobly).to receive(:api_url).and_return("#{mock_server_url}/secure")
     end
 
-    after do
-      Jobly.auth = nil
-      Jobly.api_url = 'http://localhost:3000/do'
-    end
+    after { Jobly.auth = nil }
 
     context 'when the client credentials are valid' do
       before { Jobly.auth = 'bill:dollar' }

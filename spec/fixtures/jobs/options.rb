@@ -6,8 +6,8 @@ class OptionsJob < Jobly::Job
   isolated
 
   def execute
-    puts "options: #{options}"
-    puts "isolated: #{isolated?}"
-    puts "solo: #{solo?}"
+    $stdout.puts "options: #{options}"
+    $stdout.puts "isolated: #{isolated?}"
+    $stdout.puts "solo: #{solo?}"
   end
 end

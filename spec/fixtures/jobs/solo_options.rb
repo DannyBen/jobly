@@ -1,15 +1,15 @@
 class SoloOptionsJob < Jobly::Job
   solo expire: 5.minutes, key: 'inigo:montoya'
 
-  before  { puts 'before called' }
-  after   { puts 'after called' }
+  before  { $stdout.puts 'before called' }
+  after   { $stdout.puts 'after called' }
 
-  on_skip { puts 'on_skip called' }
+  on_skip { $stdout.puts 'on_skip called' }
 
   def execute
-    # :nocov:
-    puts 'execute called'
-    puts "solo_locked? returned #{solo_locked?}"
-    # :nocov:
+    # simplecov:disable
+    $stdout.puts 'execute called'
+    $stdout.puts "solo_locked? returned #{solo_locked?}"
+    # simplecov:enable
   end
 end

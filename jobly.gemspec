@@ -20,13 +20,13 @@ Gem::Specification.new do |s|
     'rubygems_mfa_required' => 'true',
   }
   s.license = 'MIT'
-  s.required_ruby_version = '>= 3.1'
+  s.required_ruby_version = '>= 3.3'
 
   s.add_dependency 'colsole', '>= 0.8.1', '< 2'
   s.add_dependency 'http', '~> 5.0'
   s.add_dependency 'mister_bin', '~> 0.7'
   s.add_dependency 'pretty_trace', '~> 0.2'
-  s.add_dependency 'puma', '>= 5.1', '< 7'
+  s.add_dependency 'puma', '~> 8.0'
   s.add_dependency 'rackup', '~> 2.1'
   s.add_dependency 'remote_syslog_logger', '~> 1.0'
   s.add_dependency 'requires', '~> 1.0'

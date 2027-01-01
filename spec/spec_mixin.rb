@@ -3,9 +3,9 @@ require 'http'
 
 class StringIO
   def wait_readable(*)
-    # :nocov:
+    # simplecov:disable
     true
-    # :nocov:
+    # simplecov:enable
   end
 
   def ioctl(*)
@@ -14,15 +14,19 @@ class StringIO
 end
 
 module SpecMixin
+  def mock_server_url
+    "http://127.0.0.1:#{ENV.fetch('JOBLY_MOCK_PORT', 3000)}"
+  end
+
   def require_mock_server!
-    response = HTTP.get('http://localhost:3000/')
+    response = HTTP.get("#{mock_server_url}/")
     raise "Please start the mock server (got #{response.code} #{response.reason})" unless response.status.ok?
 
     response = response.parse
-    raise 'Please start the mock server (something else is running on port 3000)' unless response['mockserver'] == 'online'
+    raise "Unexpected response from #{mock_server_url}" unless response['mockserver'] == 'online'
   rescue HTTP::ConnectionError
-    # :nocov:
+    # simplecov:disable
     raise 'Please start the mock server'
-    # :nocov:
+    # simplecov:enable
   end
 end

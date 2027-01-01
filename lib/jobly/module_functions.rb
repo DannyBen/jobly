@@ -51,7 +51,7 @@ module Jobly
 
     def respond_to_missing?(method, include_private = false)
       key = method.to_s.chomp('=').to_sym
-      options.has_key?(key) ? true : super
+      options.has_key?(key) || super
     end
 
     def options

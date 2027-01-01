@@ -13,13 +13,13 @@ module Jobly
       end
 
       Sidekiq.configure_server do |config|
-        # :nocov:
+        # simplecov:disable
         config.redis = { url: Jobly.redis_url }
         config.logger = Jobly.logger if Jobly.log
 
         Sidekiq::Status.configure_server_middleware config, expiration: Jobly.status_expiration * 60
         Sidekiq::Status.configure_client_middleware config, expiration: Jobly.status_expiration * 60
-        # :nocov:
+        # simplecov:enable
       end
     end
   end

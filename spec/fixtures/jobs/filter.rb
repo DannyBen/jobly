@@ -1,20 +1,20 @@
 class FilterJob < Jobly::Job
   before do
-    puts 'before'
+    $stdout.puts 'before'
     skip_job
   end
 
   after do
-    puts 'after'
+    $stdout.puts 'after'
   end
 
-  on_skip    { puts 'on_skip' }
-  on_success { puts 'on_success' }
-  on_failure { puts 'on_failure' }
+  on_skip    { $stdout.puts 'on_skip' }
+  on_success { $stdout.puts 'on_success' }
+  on_failure { $stdout.puts 'on_failure' }
 
   def execute
-    # :nocov:
-    puts 'execute'
-    # :nocov:
+    # simplecov:disable
+    $stdout.puts 'execute'
+    # simplecov:enable
   end
 end

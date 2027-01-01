@@ -48,7 +48,7 @@ module Jobly
 
       def solo_lock(expire = 1.hour)
         Sidekiq.redis do |redis|
-          redis.setex(solo_full_key, expire, '1')
+          redis.set(solo_full_key, '1', ex: expire)
         end
       end
 

@@ -1,8 +1,8 @@
 require 'sinatra'
 require 'debug'
 
-set :port, 3000
-set :bind, '0.0.0.0'
+set :port, ENV.fetch('JOBLY_MOCK_PORT', 3000).to_i
+set :bind, '127.0.0.1'
 
 def json(hash)
   content_type :json
