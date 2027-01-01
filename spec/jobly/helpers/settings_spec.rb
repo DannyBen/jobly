@@ -17,10 +17,7 @@ describe Settings do
     end
 
     context 'when Jobly.environment is set' do
-      original_environment = Jobly.environment
-
-      before { Jobly.environment = 'production' }
-      after { Jobly.environment = original_environment }
+      before { allow(Jobly).to receive(:environment).and_return('production') }
 
       it 'loads settings.<env>.yml from the user config path' do
         expect(subject.settings.host).to eq 'production.com'

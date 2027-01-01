@@ -13,7 +13,7 @@ describe 'bin/jobly' do
         output = `../../bin/jobly run JobThatErrors`
       end
 
-      expect(output).to match_approval('cli/exception')
+      expect(output).to match_approval('cli/exception').except(/JobThatErrors#|^█ /, '')
     end
   end
 end

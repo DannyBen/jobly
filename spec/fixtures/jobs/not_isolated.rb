@@ -1,5 +1,5 @@
 class NotIsolatedJob < Jobly::Job
   def execute
-    puts Dir.pwd
+    $stdout.puts Dir.pwd
   end
 end

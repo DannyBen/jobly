@@ -13,6 +13,7 @@ Jobly.config_path = 'spec/fixtures/config'
 require 'jobly/boot'
 
 include Jobly
+
 require_relative 'spec_mixin'
 include SpecMixin
 
@@ -26,6 +27,7 @@ system 'mkdir spec/tmp' unless Dir.exist? 'spec/tmp'
 RSpec.configure do |c|
   c.include SpecMixin
   c.include Rack::Test::Methods
+  c.before { header 'Host', 'localhost' }
 
   c.example_status_persistence_file_path = 'spec/status.txt'
   c.strip_ansi_escape = true

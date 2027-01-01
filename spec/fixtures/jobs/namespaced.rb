@@ -1,9 +1,9 @@
 module Namespaced
   class Hello < Jobly::Job
     def execute(name: 'there')
-      # :nocov:
-      puts "Hi #{name}, I am namspaced as #{self.class.name}"
-      # :nocov:
+      # simplecov:disable
+      $stdout.puts "Hi #{name}, I am namspaced as #{self.class.name}"
+      # simplecov:enable
     end
   end
 end
